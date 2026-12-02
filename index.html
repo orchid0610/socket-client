@@ -1,276 +1,155 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Socket Tester</title>
-
-    <style>
-        :root {
-            --bg: #0f172a;
-            --card: #111827;
-            --text: #e5e7eb;
-            --muted: #9ca3af;
-            --success: #22c55e;
-            --danger: #ef4444;
-            --accent: #38bdf8;
-        }
-
-        * {
-            box-sizing: border-box;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: radial-gradient(1200px 600px at top, #020617, var(--bg));
-            color: var(--text);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .card {
-            background: linear-gradient(180deg, #020617, var(--card));
-            border-radius: 14px;
-            padding: 32px 36px;
-            width: 100%;
-            max-width: 600px;
-            box-shadow:
-                0 20px 40px rgba(0, 0, 0, 0.45),
-                inset 0 1px 0 rgba(255, 255, 255, 0.04);
-        }
-
-        .header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 22px;
-        }
-
-        .logo {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, var(--accent), #60a5fa);
-            display: grid;
-            place-items: center;
-            font-size: 22px;
-        }
-
-        h1 {
-            font-size: 22px;
-            margin: 0;
-            font-weight: 600;
-        }
-
-        .subtitle {
-            font-size: 14px;
-            color: var(--muted);
-            margin-top: 4px;
-        }
-
-        .field {
-            margin-top: 16px;
-        }
-
-        .field label {
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        .field input,
-        .field textarea {
-            width: 100%;
-            margin-top: 6px;
-            padding: 12px;
-            border-radius: 10px;
-            border: 1px solid #020617;
-            background: #020617;
-            color: var(--text);
-            outline: none;
-        }
-
-        .actions {
-            display: flex;
-            gap: 12px;
-            margin-top: 22px;
-        }
-
-        button {
-            flex: 1;
-            padding: 12px;
-            border-radius: 10px;
-            border: none;
-            cursor: pointer;
-            font-weight: 500;
-        }
-
-        .btn-connect {
-            background: linear-gradient(135deg, var(--accent), #60a5fa);
-            color: #020617;
-        }
-
-        .btn-send {
-            background: linear-gradient(135deg, var(--success), #4ade80);
-            color: #020617;
-        }
-
-        .log {
-            margin-top: 22px;
-            padding: 14px;
-            background: #020617;
-            border-radius: 10px;
-            font-size: 13px;
-            max-height: 200px;
-            overflow-y: auto;
-            white-space: pre-wrap;
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Socket Tester</title>
+<style>
+  :root{--bg:#09090b;--card:#101012;--border:#27272a;--soft:#1f1f22;--text:#fafafa;
+    --muted:#a1a1aa;--faint:#71717a;--green:#22c55e;--red:#ef4444;--accent:#3b82f6}
+  *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+    display:flex;align-items:flex-start;justify-content:center;padding:24px}
+  .card{width:100%;max-width:680px;background:var(--card);border:1px solid var(--border);
+    border-radius:16px;overflow:hidden}
+  .head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--soft)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:38px;height:38px;border-radius:9px;background:var(--accent);display:grid;place-items:center;font-size:18px}
+  h1{font-size:15px;margin:0;font-weight:600}.sub{font-size:13px;color:var(--muted);margin-top:1px}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;
+    padding:6px 12px;border:1px solid var(--border);border-radius:999px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+  .dot.online{background:var(--green)}.dot.offline{background:var(--red)}
+  .body{padding:20px 24px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+  .field input,.field textarea{width:100%;padding:10px 12px;border-radius:9px;font-size:14px;
+    border:1px solid var(--border);background:#09090b;color:var(--text);outline:none;resize:vertical}
+  .field input:focus,.field textarea:focus{border-color:var(--accent)}
+  .full{grid-column:1/-1}
+  .actions{display:flex;gap:10px;margin-top:18px}
+  button{flex:1;padding:11px;border-radius:9px;border:1px solid var(--border);cursor:pointer;
+    font-weight:500;font-size:14px;background:#18181b;color:var(--text)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.success{background:var(--green);border-color:var(--green);color:#052e12}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .log{margin-top:18px;padding:14px;background:#09090b;border:1px solid var(--soft);
+    border-radius:10px;font-size:12.5px;line-height:1.7;height:240px;overflow-y:auto;
+    font-family:ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+  .log .t{color:var(--faint)} .ok{color:var(--green)} .err{color:var(--red)} .in{color:#38bdf8} .out{color:#facc15}
+  .log-head{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+  .log-head span{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
+  .clear{flex:none;padding:5px 10px;font-size:12px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-
 <div class="card">
-    <div class="header">
-        <div class="logo">🧪</div>
-        <div>
-            <h1>Socket Tester</h1>
-            <div class="subtitle">Test any live or remote Socket.IO server</div>
-        </div>
+  <div class="head">
+    <div class="brand"><div class="logo">🧪</div>
+      <div><h1>Socket Tester</h1><div class="sub">Connect, emit via /emit, listen to any event</div></div>
     </div>
+    <div class="pill"><span id="dot" class="dot"></span><span id="status">Not connected</span></div>
+  </div>
 
-    <div class="field">
-        <label>Socket Server URL</label>
-        <input id="socketUrl" placeholder="https://socket.example.com" />
-    </div>
-
-    <div class="field">
-        <label>Connect as User ID</label>
-        <input id="connectUserId" placeholder="e.g. 12" />
-    </div>
-
-    <div class="field">
-        <label>Event Name</label>
-        <input id="eventName" placeholder="e.g. available_riders" />
-    </div>
-
-
-    <div class="field">
-        <label>Send message to User ID</label>
-        <input id="targetUserId" placeholder="e.g. 45" />
-    </div>
-
-    <div class="field">
-        <label>Message</label>
-        <textarea id="message" rows="3">Hello from socket tester</textarea>
+  <div class="body">
+    <div class="grid">
+      <div class="field full"><label>Socket Server URL</label>
+        <input id="socketUrl" placeholder="http://localhost:5500" /></div>
+      <div class="field"><label>Connect as User ID</label><input id="connectUserId" placeholder="e.g. 12" /></div>
+      <div class="field"><label>Send to User ID</label><input id="targetUserId" placeholder="e.g. 45" /></div>
+      <div class="field full"><label>Event Name</label><input id="eventName" placeholder="test_payload" /></div>
+      <div class="field full"><label>Message</label>
+        <textarea id="message" rows="3">Hello from socket tester</textarea></div>
     </div>
 
     <div class="actions">
-        <button class="btn-connect" onclick="connectSocket()">Connect</button>
-        <button class="btn-send" onclick="sendMessage()">Send</button>
+      <button class="primary" id="btnConnect" onclick="toggleConnect()">Connect</button>
+      <button class="success" id="btnSend" onclick="sendMessage()">Send via /emit</button>
     </div>
 
-    <div id="log" class="log">Waiting…</div>
+    <div class="log-head"><span>Log</span><button class="clear" onclick="clearLog()">Clear</button></div>
+    <div id="log" class="log"></div>
+  </div>
 </div>
 
 <script>
-    let socket;
-    let socketBaseUrl;
-    let currentEvent = 'test_payload'; 
-    const logEl = document.getElementById('log');
+  let socket, loadedBase;
+  const $ = id => document.getElementById(id);
+  const fields = ['socketUrl','connectUserId','targetUserId','eventName','message'];
+  const baseUrl = () => $('socketUrl').value.trim().replace(/\/+$/, ''); // fixes //emit bug
 
-    function log(text) {
-        logEl.textContent += `\n${text}`;
-        logEl.scrollTop = logEl.scrollHeight;
-    }
+  fields.forEach(id => {
+    $(id).value = localStorage.getItem('st:'+id) || $(id).value;
+    $(id).addEventListener('input', () => localStorage.setItem('st:'+id, $(id).value));
+  });
+  if (!$('eventName').value) $('eventName').value = 'test_payload';
 
-    function loadSocketClient(baseUrl) {
-        return new Promise((resolve, reject) => {
-            if (window.io) return resolve();
+  function log(msg, cls='') {
+    const el = document.createElement('div');
+    if (cls) el.className = cls;
+    el.innerHTML = `<span class="t">${new Date().toLocaleTimeString()}</span> `;
+    el.append(document.createTextNode(msg));
+    $('log').append(el); $('log').scrollTop = $('log').scrollHeight;
+  }
+  function clearLog(){ $('log').innerHTML=''; }
+  function setStatus(on, text){
+    $('dot').className = 'dot ' + (on===null?'':on?'online':'offline');
+    $('status').textContent = text; $('btnConnect').textContent = on ? 'Disconnect' : 'Connect';
+  }
 
-            const script = document.createElement('script');
-            script.src = `${baseUrl}/socket.io/socket.io.js`;
-            script.onload = resolve;
-            script.onerror = () => reject(new Error('Failed to load socket.io client'));
-            document.head.appendChild(script);
-        });
-    }
+  function loadClient(base) {
+    return new Promise((res, rej) => {
+      if (window.io && loadedBase === base) return res();
+      const s = document.createElement('script');
+      s.src = `${base}/socket.io/socket.io.js`;
+      s.onload = () => { loadedBase = base; res(); };
+      s.onerror = () => rej(new Error(`Could not load socket.io.js from ${base}`));
+      document.head.appendChild(s);
+    });
+  }
 
-    async function connectSocket() {
-        socketBaseUrl = document.getElementById('socketUrl').value.trim();
-        const userId = document.getElementById('connectUserId').value.trim();
-        currentEvent = document.getElementById('eventName').value.trim() || 'test_payload';
+  async function toggleConnect(){ socket?.connected ? socket.disconnect() : connectSocket(); }
 
-        if (!socketBaseUrl || !userId) {
-            alert('Socket URL and User ID are required');
-            return;
-        }
+  async function connectSocket() {
+    const base = baseUrl(), userId = $('connectUserId').value.trim();
+    if (!base || !userId) return log('Socket URL and User ID are required', 'err');
+    try {
+      await loadClient(base);
+      socket?.disconnect();
+      socket = io(base, { transports:['websocket','polling'], query:{ user_id:userId } });
 
-        try {
-            await loadSocketClient(socketBaseUrl);
+      socket.on('connect', () => { setStatus(true,'Connected'); log(`Connected as user:${userId}  (${socket.id})`, 'ok'); });
+      socket.on('disconnect', r => { setStatus(false,'Disconnected'); log(`Disconnected: ${r}`, 'err'); });
+      socket.on('connect_error', e => { setStatus(false,'Error'); log(`Connection error: ${e.message}`, 'err'); });
+      socket.onAny((event, data) => log(`Received [${event}]\n${JSON.stringify(data,null,2)}`, 'in'));
+    } catch(e){ log(e.message, 'err'); }
+  }
 
-            socket = io(socketBaseUrl, {
-                transports: ['websocket'],
-                query: { user_id: userId }
-            });
+  async function sendMessage() {
+    const base = baseUrl(), target = $('targetUserId').value.trim();
+    const event = $('eventName').value.trim() || 'test_payload';
+    if (!base || !target) return log('Socket URL and target User ID are required', 'err');
 
-            socket.on('connect', () => {
-                log(`✅ Connected to ${socketBaseUrl} as user ${userId}`);
-            });
+    const payload = { event, data:{ user_id:String(target),
+      payload:{ text:$('message').value, sent_at:new Date().toISOString() } } };
 
-            socket.on(currentEvent, (data) => {
-                log(`📩 Received test_message:\n${JSON.stringify(data, null, 2)}`);
-            });
+    try {
+      const res = await fetch(`${base}/emit`, { method:'POST',
+        headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+      const text = await res.text();
 
-            socket.on('connect_error', (err) => {
-                log(`❌ Connection error: ${err.message}`);
-            });
+      if (text.trim().startsWith('<'))
+        return log(`Emit failed: POST ${base}/emit returned HTML (HTTP ${res.status}), not JSON.\n` +
+          `That URL is serving a web page — check for a trailing path, or that your proxy forwards /emit to port 5500.`, 'err');
+      if (!res.ok) return log(`Emit failed: HTTP ${res.status} — ${text}`, 'err');
 
-            socket.on('disconnect', () => {
-                log('❌ Disconnected');
-            });
+      log(`Sent [${event}] → user:${target}\n${JSON.stringify(payload.data.payload,null,2)}`, 'out');
+    } catch(e){ log(`Emit failed: ${e.message}`, 'err'); }
+  }
 
-        } catch (e) {
-            log(`❌ ${e.message}`);
-        }
-    }
-
-    async function sendMessage() {
-        const targetUserId = document.getElementById('targetUserId').value.trim();
-        const message = document.getElementById('message').value;
-        const eventToEmit = document.getElementById('eventName').value.trim() || 'test_payload';
-
-        if (!socketBaseUrl || !targetUserId) {
-            alert('Socket URL and target user ID required');
-            return;
-        }
-
-        const payload = {
-            event: eventToEmit,
-            data: {
-                user_id: String(targetUserId),
-                payload: {
-                    text: message,
-                    sent_at: new Date().toISOString()
-                }
-            }
-        };
-
-        try {
-            const res = await fetch(`${socketBaseUrl}/emit`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-
-            await res.json();
-            log(`🚀 Emitted test_payload → user:${targetUserId}`);
-        } catch (e) {
-            log(`❌ Emit failed: ${e.message}`);
-        }
-    }
+  log('Ready. Tip: connect as the same ID you send to, to test the full round-trip.');
 </script>
-
 </body>
 </html>
